@@ -1,0 +1,48 @@
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [primary_type#12884, district#12890, year#12900]
+Batched: true
+Location: InMemoryFileIndex [file:/root/proj/crime-intelligence-group-2/data/processed/crimes_clean_by_year.parquet]
+PartitionFilters: [isnotnull(year#12900), (year#12900 = 2025)]
+PushedFilters: [IsNotNull(district)]
+ReadSchema: struct<primary_type:string,district:string>
+
+(2) Filter
+Input [3]: [primary_type#12884, district#12890, year#12900]
+Condition : isnotnull(district#12890)
+
+(3) Project
+Output [2]: [primary_type#12884, district#12890]
+Input [3]: [primary_type#12884, district#12890, year#12900]
+
+(4) HashAggregate
+Input [2]: [primary_type#12884, district#12890]
+Keys [2]: [district#12890, primary_type#12884]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#13313L]
+Results [3]: [district#12890, primary_type#12884, count#13314L]
+
+(5) Exchange
+Input [3]: [district#12890, primary_type#12884, count#13314L]
+Arguments: hashpartitioning(district#12890, primary_type#12884, 16), ENSURE_REQUIREMENTS, [plan_id=21887]
+
+(6) HashAggregate
+Input [3]: [district#12890, primary_type#12884, count#13314L]
+Keys [2]: [district#12890, primary_type#12884]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#13308L]
+Results [3]: [district#12890, primary_type#12884, count(1)#13308L AS count#13309L]
+
+(7) AdaptiveSparkPlan
+Output [3]: [district#12890, primary_type#12884, count#13309L]
+Arguments: isFinalPlan=false
+

@@ -1,0 +1,42 @@
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Filter (2)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [primary_type#10238, district#10244]
+Batched: true
+Location: InMemoryFileIndex [file:/root/proj/crime-intelligence-group-2/data/processed/crimes_raw.parquet]
+PushedFilters: [IsNotNull(district)]
+ReadSchema: struct<primary_type:string,district:string>
+
+(2) Filter
+Input [2]: [primary_type#10238, district#10244]
+Condition : isnotnull(district#10244)
+
+(3) HashAggregate
+Input [2]: [primary_type#10238, district#10244]
+Keys [2]: [district#10244, primary_type#10238]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#10626L]
+Results [3]: [district#10244, primary_type#10238, count#10627L]
+
+(4) Exchange
+Input [3]: [district#10244, primary_type#10238, count#10627L]
+Arguments: hashpartitioning(district#10244, primary_type#10238, 16), ENSURE_REQUIREMENTS, [plan_id=19777]
+
+(5) HashAggregate
+Input [3]: [district#10244, primary_type#10238, count#10627L]
+Keys [2]: [district#10244, primary_type#10238]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#10621L]
+Results [3]: [district#10244, primary_type#10238, count(1)#10621L AS count#10622L]
+
+(6) AdaptiveSparkPlan
+Output [3]: [district#10244, primary_type#10238, count#10622L]
+Arguments: isFinalPlan=false
+

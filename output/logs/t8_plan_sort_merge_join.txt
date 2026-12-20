@@ -1,0 +1,91 @@
+== Physical Plan ==
+AdaptiveSparkPlan (15)
++- HashAggregate (14)
+   +- Exchange (13)
+      +- HashAggregate (12)
+         +- Project (11)
+            +- SortMergeJoin Inner (10)
+               :- Sort (4)
+               :  +- Exchange (3)
+               :     +- Filter (2)
+               :        +- Scan parquet  (1)
+               +- Sort (9)
+                  +- Exchange (8)
+                     +- Project (7)
+                        +- Filter (6)
+                           +- Scan csv  (5)
+
+
+(1) Scan parquet 
+Output [1]: [iucr#10293]
+Batched: true
+Location: InMemoryFileIndex [file:/root/proj/crime-intelligence-group-2/data/processed/crimes_clean.parquet]
+PushedFilters: [IsNotNull(iucr)]
+ReadSchema: struct<iucr:string>
+
+(2) Filter
+Input [1]: [iucr#10293]
+Condition : isnotnull(iucr#10293)
+
+(3) Exchange
+Input [1]: [iucr#10293]
+Arguments: hashpartitioning(iucr#10293, 16), ENSURE_REQUIREMENTS, [plan_id=22804]
+
+(4) Sort
+Input [1]: [iucr#10293]
+Arguments: [iucr#10293 ASC NULLS FIRST], false, 0
+
+(5) Scan csv 
+Output [2]: [iucr#13332, index_code#13335]
+Batched: false
+Location: InMemoryFileIndex [file:/root/proj/crime-intelligence-group-2/data/raw/iucr_codes.csv]
+ReadSchema: struct<iucr:string,index_code:string>
+
+(6) Filter
+Input [2]: [iucr#13332, index_code#13335]
+Condition : isnotnull(lpad(trim(iucr#13332, None), 4, 0))
+
+(7) Project
+Output [2]: [lpad(trim(iucr#13332, None), 4, 0) AS iucr#13342, index_code#13335]
+Input [2]: [iucr#13332, index_code#13335]
+
+(8) Exchange
+Input [2]: [iucr#13342, index_code#13335]
+Arguments: hashpartitioning(iucr#13342, 16), ENSURE_REQUIREMENTS, [plan_id=22805]
+
+(9) Sort
+Input [2]: [iucr#13342, index_code#13335]
+Arguments: [iucr#13342 ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [iucr#10293]
+Right keys [1]: [iucr#13342]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [1]: [index_code#13335]
+Input [3]: [iucr#10293, iucr#13342, index_code#13335]
+
+(12) HashAggregate
+Input [1]: [index_code#13335]
+Keys [1]: [index_code#13335]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#13742L]
+Results [2]: [index_code#13335, count#13743L]
+
+(13) Exchange
+Input [2]: [index_code#13335, count#13743L]
+Arguments: hashpartitioning(index_code#13335, 16), ENSURE_REQUIREMENTS, [plan_id=22812]
+
+(14) HashAggregate
+Input [2]: [index_code#13335, count#13743L]
+Keys [1]: [index_code#13335]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#13738L]
+Results [2]: [index_code#13335, count(1)#13738L AS count#13739L]
+
+(15) AdaptiveSparkPlan
+Output [2]: [index_code#13335, count#13739L]
+Arguments: isFinalPlan=false
+

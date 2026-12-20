@@ -233,7 +233,7 @@ Autres figures : `t9_02_hourly_profiles.png`, `t9_04_seasonality.png`.
 |---|---|---|
 | LACHEHEB Lamia (unique membre) | 1 à 9 | Téléchargement et documentation des données ; nettoyage (règles R1 à R7) et Parquet ; filtres et cas extrêmes ; agrégations ; 5 jointures avec contrôles de clés ; 4 requêtes Spark SQL et comparaison DataFrame ; 12 figures ; 3 analyses Window ; 6 expériences de performance avec plans et captures Spark UI ; analyse spécialisée (TVD, taux pour 1 000 habitants, saisonnalité) ; rapport. |
 
-Le détail des commits et des Pull Requests est visible dans l'historique du dépôt GitHub.
+Le détail des commits et des Pull Requests est visible dans l'historique du dépôt GitHub : une branche et une Pull Request par tâche (`task-1` à `task-9`, puis `rapport-final`). Le groupe n'ayant qu'un membre, aucune relecture par un autre membre n'était possible : chaque Pull Request a été relue puis fusionnée par l'unique membre du groupe.
 
 ## 14. Conclusion générale
 

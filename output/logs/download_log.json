@@ -1,0 +1,35 @@
+{
+  "downloaded_at_utc": "2026-12-20T12:09:00+00:00",
+  "files": [
+    {
+      "file": "crimes_2021_2025.csv",
+      "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.csv (year between 2021 and 2025, 21 columns)",
+      "size_mb": 291.16,
+      "data_lines": 1212567
+    },
+    {
+      "file": "iucr_codes.csv",
+      "url": "https://data.cityofchicago.org/resource/c7ck-438e.csv",
+      "size_mb": 0.03,
+      "data_lines": 434
+    },
+    {
+      "file": "community_areas.csv",
+      "url": "https://data.cityofchicago.org/resource/igwz-8jzy.csv",
+      "size_mb": 0.0,
+      "data_lines": 77
+    },
+    {
+      "file": "acs_community_area.csv",
+      "url": "https://data.cityofchicago.org/resource/t68z-cikk.csv",
+      "size_mb": 0.0,
+      "data_lines": 77
+    },
+    {
+      "file": "police_stations.csv",
+      "url": "https://data.cityofchicago.org/resource/z8bn-74gv.csv",
+      "size_mb": 0.0,
+      "data_lines": 24
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Contrôle,Résultat
+Lignes avant nettoyage,"1,212,567"
+Doublons sur id (supprimés),0
+Dates illisibles ou hors période (supprimées),0
+Coordonnées manquantes (conservées),"20,536"
+Coordonnées hors Chicago (neutralisées),2
+Aire communautaire invalide (neutralisée),"1,721"
+District invalide (neutralisé),"1,669"
+Heure 00:00:00 ou 12:00:00 exacte (signalée),"79,130"
+"Adresse inconnue (district 061, signalée)","1,606"
+Lignes après nettoyage,"1,212,567"

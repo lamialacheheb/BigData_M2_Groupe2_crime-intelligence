@@ -1,0 +1,14 @@
+contrôle,lignes,pct
+bad_date,0,0.0
+year_mismatch,0,0.0
+out_of_period,0,0.0
+update_before_event,0,0.0
+missing_coords,20536,1.694
+coords_outside_city,2,0.0
+bad_community_area,1721,0.142
+bad_district,1669,0.138
+district_031,81,0.007
+unknown_location,1606,0.132
+midnight_exact,49063,4.046
+noon_exact,30067,2.48
+first_of_month,49045,4.045

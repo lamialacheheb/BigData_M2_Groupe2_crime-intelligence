@@ -1,0 +1,6 @@
+Jointure,Type,Lignes en entrée,Lignes en sortie,Non appariées / exclues
+crimes ⋈ iucr_codes,inner,1212567,1212567,0
+crimes ⟕ police_districts,left,1212567,1212567,1669
+community_areas ⟕ acs (noms normalisés),left,77,77,0
+crimes ⟕ aires + population,left,1212567,1212567,1721
+crimes ⋉ aires ≥ 60 000 hab.,left_semi,1212567,345016,867551

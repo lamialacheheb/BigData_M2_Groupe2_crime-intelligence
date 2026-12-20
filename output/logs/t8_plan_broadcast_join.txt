@@ -1,0 +1,76 @@
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- HashAggregate (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Project (8)
+            +- BroadcastHashJoin Inner BuildRight (7)
+               :- Filter (2)
+               :  +- Scan parquet  (1)
+               +- BroadcastExchange (6)
+                  +- Project (5)
+                     +- Filter (4)
+                        +- Scan csv  (3)
+
+
+(1) Scan parquet 
+Output [1]: [iucr#10293]
+Batched: true
+Location: InMemoryFileIndex [file:/root/proj/crime-intelligence-group-2/data/processed/crimes_clean.parquet]
+PushedFilters: [IsNotNull(iucr)]
+ReadSchema: struct<iucr:string>
+
+(2) Filter
+Input [1]: [iucr#10293]
+Condition : isnotnull(iucr#10293)
+
+(3) Scan csv 
+Output [2]: [iucr#13332, index_code#13335]
+Batched: false
+Location: InMemoryFileIndex [file:/root/proj/crime-intelligence-group-2/data/raw/iucr_codes.csv]
+ReadSchema: struct<iucr:string,index_code:string>
+
+(4) Filter
+Input [2]: [iucr#13332, index_code#13335]
+Condition : isnotnull(lpad(trim(iucr#13332, None), 4, 0))
+
+(5) Project
+Output [2]: [lpad(trim(iucr#13332, None), 4, 0) AS iucr#13342, index_code#13335]
+Input [2]: [iucr#13332, index_code#13335]
+
+(6) BroadcastExchange
+Input [2]: [iucr#13342, index_code#13335]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=23429]
+
+(7) BroadcastHashJoin
+Left keys [1]: [iucr#10293]
+Right keys [1]: [iucr#13342]
+Join type: Inner
+Join condition: None
+
+(8) Project
+Output [1]: [index_code#13335]
+Input [3]: [iucr#10293, iucr#13342, index_code#13335]
+
+(9) HashAggregate
+Input [1]: [index_code#13335]
+Keys [1]: [index_code#13335]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#14140L]
+Results [2]: [index_code#13335, count#14141L]
+
+(10) Exchange
+Input [2]: [index_code#13335, count#14141L]
+Arguments: hashpartitioning(index_code#13335, 16), ENSURE_REQUIREMENTS, [plan_id=23434]
+
+(11) HashAggregate
+Input [2]: [index_code#13335, count#14141L]
+Keys [1]: [index_code#13335]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#14136L]
+Results [2]: [index_code#13335, count(1)#14136L AS count#14137L]
+
+(12) AdaptiveSparkPlan
+Output [2]: [index_code#13335, count#14137L]
+Arguments: isFinalPlan=false
+

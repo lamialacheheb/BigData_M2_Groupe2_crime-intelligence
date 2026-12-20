@@ -1,0 +1,42 @@
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Filter (2)
+            +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [2]: [primary_type#10154, district#10160]
+Batched: false
+Location: InMemoryFileIndex [file:/root/proj/crime-intelligence-group-2/data/raw/crimes_2021_2025.csv]
+PushedFilters: [IsNotNull(district)]
+ReadSchema: struct<primary_type:string,district:string>
+
+(2) Filter
+Input [2]: [primary_type#10154, district#10160]
+Condition : isnotnull(district#10160)
+
+(3) HashAggregate
+Input [2]: [primary_type#10154, district#10160]
+Keys [2]: [district#10160, primary_type#10154]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#10654L]
+Results [3]: [district#10160, primary_type#10154, count#10655L]
+
+(4) Exchange
+Input [3]: [district#10160, primary_type#10154, count#10655L]
+Arguments: hashpartitioning(district#10160, primary_type#10154, 16), ENSURE_REQUIREMENTS, [plan_id=19796]
+
+(5) HashAggregate
+Input [3]: [district#10160, primary_type#10154, count#10655L]
+Keys [2]: [district#10160, primary_type#10154]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#10649L]
+Results [3]: [district#10160, primary_type#10154, count(1)#10649L AS count#10650L]
+
+(6) AdaptiveSparkPlan
+Output [3]: [district#10160, primary_type#10154, count#10650L]
+Arguments: isFinalPlan=false
+

@@ -266,6 +266,7 @@ Les incidents enregistrés à Chicago évoluent selon trois logiques. **Géograp
 ```text
 crime-intelligence-group-2/
 ├── README.md                     # ce rapport
+├── report.pdf                    # ce rapport en PDF
 ├── requirements.txt
 ├── notebooks/
 │   └── Crime_Intelligence_Group2.ipynb
